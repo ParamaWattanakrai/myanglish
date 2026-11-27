@@ -1,0 +1,118 @@
+/*
+VOICE: calm, practical tool; a writing desk, not a landing page.
+IDEA: a school exercise book: blue cover band, ruled white sheet.
+PICTURE: the editor itself, large, right under a short title, with the candidate list floating at the caret.
+COLOUR and TYPE: light only. Deep blue #1746a2 band and actions, pale blue ground, white sheet; Figtree for UI, Noto Sans Myanmar for Burmese.
+LAYOUT: title band, then toolbar, editor, palette; help in two columns that stack under 760px; credits last.
+*/
+@font-face { font-family: "Noto Sans Myanmar Local"; src: url(../fonts/noto-sans-myanmar-myanmar-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+1000-109F, U+200C-200D, U+25CC, U+AA60-AA7F, U+A9E0-A9FF }
+@font-face { font-family: "Noto Sans Myanmar Local"; src: url(../fonts/noto-sans-myanmar-myanmar-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+1000-109F, U+200C-200D, U+25CC, U+AA60-AA7F, U+A9E0-A9FF }
+:root, :root[data-theme] {
+  color-scheme: light;
+  --bg: #eef3fc;
+  --sheet: #ffffff;
+  --ink: #0f1c36;
+  --mute: #52607a;
+  --line: #d5deee;
+  --band: #1746a2;
+  --band-ink: #ffffff;
+  --acc: #1f62e0;
+  --acc-ink: #ffffff;
+  --soft: #8fb4ff;
+  --sel: #dce8ff;
+  --ui: "Figtree", "Noto Sans Myanmar Local", system-ui, sans-serif;
+  --my: "Noto Sans Myanmar Local", "Noto Sans Myanmar", "Myanmar Text", "Pyidaungsu", "Padauk", sans-serif;
+}
+* { box-sizing: border-box; min-width: 0 }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--ui); overflow-x: clip }
+.my { font-family: var(--my) }
+.band { padding: clamp(20px, 3.5vw, 48px) max(5vw, 16px) }
+.inner { max-width: 1040px; margin: 0 auto }
+kbd { font: 600 12px/1 var(--ui); padding: 3px 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; background: var(--sheet); color: var(--ink); white-space: nowrap }
+code { font: 14px/1.4 ui-monospace, Menlo, monospace, "Noto Sans Myanmar Local"; overflow-wrap: anywhere }
+
+.top { background: var(--band); color: var(--band-ink); padding-bottom: clamp(56px, 7vw, 88px) }
+.top h1 { margin: 0; font-size: clamp(32px, 5vw, 50px); line-height: 1.05; font-weight: 700; text-wrap: balance }
+.top h1 .my { font-weight: 400; color: var(--soft); font-size: .8em; margin-left: .2em }
+.top p { margin: 10px 0 0; max-width: 60ch; opacity: .88; font-size: 17px }
+
+.work { margin-top: clamp(-80px, -6vw, -44px); padding-top: 0 }
+.work .inner { background: var(--sheet); border-radius: 14px; box-shadow: 0 1px 0 var(--line), 0 18px 40px -18px rgb(10 30 80 / .35); padding: clamp(14px, 2.4vw, 24px) }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.grow { flex: 1 }
+button { font: 600 15px/1 var(--ui); color: inherit; cursor: pointer; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: transparent }
+button:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px }
+.tog[aria-pressed=true] { background: var(--band); color: var(--band-ink); border-color: var(--band) }
+.tog[aria-pressed=true] kbd { background: transparent; color: inherit; border-color: rgb(255 255 255 / .4) }
+.primary { background: var(--acc); color: var(--acc-ink); border-color: var(--acc) }
+.link { min-height: 0; padding: 2px 4px; border: 0; color: var(--band); text-decoration: underline; font-size: 14px }
+.tip { margin: 12px 0 0; font-size: 15px; color: var(--mute) }
+.tip .my, .tip { font-family: var(--ui) }
+
+.editwrap { position: relative; margin-top: 12px }
+textarea {
+  display: block; caret-color: var(--acc); width: 100%; min-height: clamp(260px, 42vh, 460px); resize: vertical;
+  font-size: 22px; line-height: 1.9; padding: 16px 18px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--sheet); color: var(--ink); tab-size: 4
+}
+body.off textarea { border-style: dashed }
+.mirror { position: absolute; top: 0; left: -9999px; visibility: hidden; white-space: pre-wrap; overflow-wrap: break-word; word-break: normal }
+
+.cands {
+  position: absolute; z-index: 5; width: max-content; max-width: min(360px, 100%);
+  background: var(--sheet); border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 12px 30px -8px rgb(10 30 80 / .3); overflow: hidden
+}
+.cands .ch { display: flex; gap: 8px; align-items: baseline; padding: 6px 12px; font: 13px/1.4 var(--ui); color: var(--mute); border-bottom: 1px solid var(--line) }
+.cands .ch b { color: var(--ink); font-size: 14px }
+.cands .ch em { font-style: normal; color: var(--band); background: var(--sel); padding: 0 6px; border-radius: 4px }
+.cands .ch span { margin-left: auto }
+.cands ol { list-style: none; margin: 0; padding: 4px }
+.cands li { display: flex; align-items: center; gap: 10px; padding: 2px 10px; border-radius: 7px; cursor: pointer; font-size: 21px; line-height: 1.8; white-space: nowrap }
+.cands li kbd { border: 0; background: transparent; color: var(--mute); padding: 0; min-width: 1ch; font-size: 13px }
+.cands li[aria-selected=true] { background: var(--sel) }
+.cands li:hover { background: color-mix(in srgb, var(--sel) 60%, transparent) }
+.cands.docked { position: static; max-width: none; width: auto; margin-top: 8px }
+.cands.docked ol { display: flex; overflow-x: auto; gap: 4px }
+.cands.docked li { flex: none; min-height: 44px }
+
+.foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 8px; font-size: 13px; color: var(--mute) }
+.foot button { min-height: 32px; padding: 0 10px; font-size: 13px }
+
+.chars { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 6px }
+.chars summary { cursor: pointer; font-weight: 600; padding: 10px 0; min-height: 44px }
+.palette { display: grid; gap: 14px; padding-bottom: 6px }
+.pg h3 { margin: 0 0 6px; font: 600 13px/1.3 var(--ui); color: var(--mute) }
+.pg > div { display: flex; flex-wrap: wrap; gap: 4px }
+.pg button { font: 20px/1 var(--my); min-width: 44px; padding: 0 8px }
+.pg button:hover { background: var(--sel) }
+
+.help h2 { margin: 0 0 12px; font-size: 22px; line-height: 1.2 }
+.cols { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px) }
+.ex { width: 100%; border-collapse: collapse }
+.ex th { text-align: left; font-size: 13px; color: var(--mute); font-weight: 600; padding: 0 0 6px; border-bottom: 1px solid var(--line) }
+.ex td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: middle }
+.ex td.my { font-size: 21px; line-height: 1.7 }
+.keys { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 16px; margin: 0 }
+.keys dt { white-space: nowrap }
+.keys dd { margin: 0 }
+.note { color: var(--mute); font-size: 14px; margin: 12px 0 0; max-width: 62ch }
+.end { color: var(--mute); font-size: 14px; border-top: 1px solid var(--line) }
+.end h2 { margin: 0 0 12px; font-size: 18px; color: var(--ink) }
+.end a { color: var(--band) }
+.credits { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 20px; margin: 0; max-width: 900px }
+.credits dt { font-weight: 600; color: var(--ink) }
+.credits dd { margin: 0 }
+.small { margin: 16px 0 0; font-size: 13px }
+@media (max-width: 600px) { .credits { grid-template-columns: minmax(0, 1fr) } .credits dd { margin-bottom: 8px } }
+
+@media (max-width: 760px) { .cols { grid-template-columns: minmax(0, 1fr) } }
+@media (max-width: 600px), (pointer: coarse) { #t-follow { display: none } }
+@media (max-width: 600px) {
+  .bar .act { flex: 1 }
+  .grow { flex-basis: 100% }
+  textarea { font-size: 20px }
+  .keys { grid-template-columns: minmax(0, 1fr) }
+  .keys dd { margin: -6px 0 6px; color: var(--mute) }
+}
+@media (prefers-reduced-motion: no-preference) { .cands:not(.docked) { animation: pop .12s ease-out } @keyframes pop { from { opacity: 0; transform: translateY(-4px) } } }

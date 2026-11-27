@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Myanglish</title>
+<meta name="description" content="Type Burmese with a Latin keyboard, the way it sounds. Standard Unicode output.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="band top">
+  <div class="inner">
+    <h1>Myanglish <span class="my" lang="my">မြန်းဂလိ</span></h1>
+    <p>Type Burmese by how it sounds. You get standard Unicode text that works in any modern app, site or font.</p>
+  </div>
+</header>
+
+<main class="band work">
+  <div class="inner">
+    <div class="bar" role="toolbar" aria-label="Editor options">
+      <button id="t-on" class="tog" type="button" aria-pressed="true">Myanglish <kbd>F2</kbd></button>
+      <button id="t-follow" class="tog" type="button" aria-pressed="true">Follow cursor</button>
+      <button id="t-tips" class="tog" type="button" aria-pressed="true">Tips</button>
+      <span class="grow"></span>
+      <button id="clear" class="act" type="button">Clear</button>
+      <button id="copy" class="act primary" type="button">Copy text</button>
+    </div>
+
+    <p id="tip" class="tip"><span id="tiptext"></span> <button id="nexttip" type="button" class="link">Next tip</button></p>
+
+    <div id="editwrap" class="editwrap">
+      <textarea id="editor" class="my" lang="my" spellcheck="false" autocomplete="off" autocapitalize="off"
+        autocorrect="off" aria-label="Burmese text" aria-controls="cands" aria-autocomplete="list"
+        placeholder="Try: min Ga lar par"></textarea>
+      <div id="cands" class="cands my" hidden></div>
+    </div>
+    <div class="foot"><span id="count">Unicode output</span><span id="status" role="status" aria-live="polite"></span></div>
+
+    <details class="chars">
+      <summary>Characters</summary>
+      <div id="palette" class="palette my" lang="my"></div>
+    </details>
+  </div>
+</main>
+
+<section class="band help">
+  <div class="inner cols">
+    <div>
+      <h2>Type it like this</h2>
+      <table class="ex">
+        <thead><tr><th>You type</th><th>You get</th></tr></thead>
+        <tbody id="examples"></tbody>
+      </table>
+      <p class="note">Each space in “You type” means: commit that syllable with <kbd>Enter</kbd>. “→ 1” means pick candidate 1.</p>
+    </div>
+    <div>
+      <h2>Keys</h2>
+      <dl class="keys">
+        <dt><kbd>Enter</kbd> <kbd>Tab</kbd></dt><dd>Use the highlighted candidate</dd>
+        <dt><kbd>0</kbd>–<kbd>9</kbd></dt><dd>Pick by number</dd>
+        <dt><kbd>↑</kbd> <kbd>↓</kbd> <kbd>Space</kbd></dt><dd>Move through candidates (<kbd>Shift</kbd>+<kbd>Space</kbd> picks)</dd>
+        <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Next or previous ten</dd>
+        <dt><kbd>Esc</kbd></dt><dd>Keep the Latin letters</dd>
+        <dt><kbd>Backspace</kbd></dt><dd>Right after a pick: get the letters and candidates back</dd>
+        <dt><kbd>F2</kbd></dt><dd>Switch Myanglish on or off</dd>
+        <dt><code>:</code> <code>.</code> <code>h</code></dt><dd>Tone after a syllable: high, creaky, or both. A doubled last letter is also high.</dd>
+        <dt>consonant + <code>f</code></dt><dd>Just the consonant with ်, to finish a spelling: <code>dar</code> <code>tf</code> → ဓာတ်</dd>
+        <dt><code>.</code> <code>,</code></dt><dd>On their own: ။ and ၊</dd>
+        <dt>Capital letter</dt><dd>Stack under the previous syllable (kinzi, ဿ included)</dd>
+      </dl>
+      <p class="note">Keep typing and the previous syllable is committed for you when the next letter can't continue it, or when you type a capital, a digit or punctuation.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band end" id="credits">
+  <div class="inner">
+    <h2>Credits</h2>
+    <dl class="credits">
+      <dt>Idea</dt>
+      <dd>Inspired by Burglish.</dd>
+      <dt>Fonts</dt>
+      <dd>Noto Sans Myanmar by the Noto Project Authors, and Figtree by Erik Kennedy. Both are under the SIL Open Font License 1.1.</dd>
+    </dl>
+    <p class="small">Everything runs in your browser. Your draft is kept only on this device.</p>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/words.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
