@@ -195,6 +195,12 @@
       'oop':  ['ွပ်', 'ွတ်']
     },
 
+    // English-style silent e: a + X + e is another way to write ei + X.
+    // kate = keit → ကိတ်, thane = thein → သိန်, mane = mein → မိန်
+    magicE: {
+      'a':    'ei'
+    },
+
     /* ---------- closed syllables, spelled by letters ----------
      * Any vowel letter + any final: i + n → ိန်, e + t → ေတ်.
      * Unusual results (not in `rhymes`) are offered last, for transcription. */

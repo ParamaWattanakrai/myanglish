@@ -74,6 +74,10 @@
     if (r === D.asat.key) return D.asat.forms.map(function (f) { return { form: f[0], tone: f[1], tier: 0, toneOnly: f[1] !== 'plain' }; });
     var out = [];
     if (own(D.rhymes, r)) out = out.concat(closedForms(D.rhymes[r], 0));
+    // silent-e spelling: a + X + e = ei + X (kate = keit, thane = thein)
+    var me = /^([a-z]+?)([^aeiou]+)e$/.exec(r);
+    if (me && own(D.magicE, me[1]) && own(D.rhymes, D.magicE[me[1]] + me[2]))
+      out = out.concat(closedForms(D.rhymes[D.magicE[me[1]] + me[2]], 0));
     if (own(D.vowels, r)) D.vowels[r].forEach(function (fam) {
       D.families[fam].forEach(function (f) { out.push({ form: f[0], tone: f[1], tier: 0 }); });
     });
@@ -244,7 +248,14 @@
   function stack(before, cand) {
     if (!isConsonant(cand[0])) return { cut: 0, text: cand };
     var m = /([က-အ])်$/.exec(before);
-    if (!m) return { cut: 0, text: cand };
+    if (!m) {
+      // a bare consonant (no vowel, not already stacked): stack straight under it, p + Pa → ပ္ပ
+      var b = /(?:^|[^္])([က-ဠ])$/.exec(before);
+      if (!b) return { cut: 0, text: cand };
+      if (b[1] === 'င') return { cut: 0, text: '်္' + cand };                 // kinzi
+      if (b[1] === 'သ' && cand[0] === 'သ') return { cut: 1, text: 'ဿ' + cand.slice(1) };
+      return { cut: 0, text: '္' + cand };
+    }
     if (m[1] === 'င') return { cut: 0, text: '္' + cand };
     if (m[1] === 'သ' && cand[0] === 'သ') return { cut: 2, text: 'ဿ' + cand.slice(1) };
     return { cut: 1, text: '္' + cand };

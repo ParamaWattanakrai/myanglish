@@ -26,11 +26,12 @@ A syllable is typed as
 | `kah` | ကား က… | `h` = show both tones |
 | `kan` `kam` `kat` `kak` | ကန် ကမ် ကတ် ကက် | the typed final first, same-sounding ones after |
 | `kin` / `kein` | ကင် … ကိန် / ကိန် | by sound first, by letters after |
+| `kate` `thane` | ကိတ် သိန် | silent e: `aXe` = `eiX` |
 | `thant` | သန့် | `t` after a nasal = creaky |
 | `ket` | ကက် … ကေတ် | unusual letter spellings kept, but last |
 | `tf` `nnf` `nnf:` | တ် ဏ် ဏ်း | consonant + `f` = bare final with ်, for spellings rhymes can't build: `dar` `tf` → ဓာတ်, `u` `kf` → ဥက် |
 | `aung` | အောင် | vowel start → အ |
-| `tak` `Ka` `thol` | တက္ကသိုလ် | a capital stacks under the previous syllable |
+| `tak` `Ka` `thol` · `p` `Pa` | တက္ကသိုလ် · ပ္ပ | a capital stacks under the previous syllable (one ending in ်, or a bare consonant) |
 | `.` `,` | ။ ၊ | on their own; `ka..` → က။ |
 | `ywe` `hnaik` `lagaung` | ၍ ၌ ၎င်း | symbols |
 | `kyunote` `pyatthana` | ကျွန်ုပ် ပြဿနာ | whole words from `js/words.js` |

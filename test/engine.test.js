@@ -78,6 +78,14 @@ test('bare consonant + asat with f', () => {
   assert.strictEqual(top('fa'), 'ဖ');
 });
 
+test('silent e: aXe = eiX', () => {
+  assert.strictEqual(top('kate'), top('keit'));
+  assert.strictEqual(top('thane'), 'သိန်');
+  assert.strictEqual(top('thanee'), 'သိန်း');      // doubled e = high
+  assert.strictEqual(top('nyame'), top('nyeim'));
+  assert.strictEqual(top('kape'), 'ကိပ်');
+});
+
 test('tall aa', () => {
   assert.strictEqual(top('par'), 'ပါ');
   assert.strictEqual(top('paw'), 'ပေါ်');
@@ -121,7 +129,12 @@ test('stacking with capital letters', () => {
   assert.strictEqual(apply('တက်', 'က') + 'သိုလ်', 'တက္ကသိုလ်');
   assert.strictEqual(apply('မင်', 'ဂ') + 'လာ', 'မင်္ဂလာ');
   assert.strictEqual(apply('ပြသ်', 'သ'), 'ပြဿ');
-  assert.strictEqual(apply('ကာ', 'က'), 'ကာက');
+  assert.strictEqual(apply('ကာ', 'က'), 'ကာက');          // vowel: nothing to stack on
+  assert.strictEqual(apply('ပ', 'ပ'), 'ပ္ပ');           // bare consonant: stack under it
+  assert.strictEqual(apply('မင', 'ဂ'), 'မင်္ဂ');        // bare င: kinzi
+  assert.strictEqual(apply('ပြသ', 'သ'), 'ပြဿ');
+  assert.strictEqual(apply('က္က', 'က'), 'က္ကက');       // already stacked: no double stack
+  assert.strictEqual(E.compose('p Pa'), 'ပ္ပ');
 });
 
 test('phrases', () => {

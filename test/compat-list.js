@@ -64,6 +64,8 @@ module.exports = [
   ['hnaip',   'နှိပ်',   'top'],
   ['hout',    'ဟုတ်',    'top'],
   ['ouk',     'အုက်',    'top'],
+  ['thane',   'သိန်း',   'any'],
+  ['kate',    'ကိတ်',    'top'],
   ['hnait',   'နှိုက်',  'top'],
   ['thain',   'သိန်း',   'any'],
   ['nyain',   'ငြိမ်',   'any']
